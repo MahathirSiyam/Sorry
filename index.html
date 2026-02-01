@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message for You</title>
+    <style>
+        /* Modern Soft Aesthetic */
+        :root {
+            --primary-pink: #f8e1e7;
+            --accent-pink: #d4a5b2;
+            --deep-rose: #a67c88;
+            --text-color: #5a4a4d;
+            --white: #ffffff;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            font-family: 'optima', 'Segoe UI', serif;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Floating background elements for a soft feel */
+        .floating-circles {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-circles div {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+        }
+
+        @keyframes animate {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; }
+        }
+
+        .container {
+            text-align: center;
+            width: 85%;
+            max-width: 450px;
+            padding: 50px 30px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(212, 165, 178, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        h1 {
+            font-family: 'Georgia', serif;
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 1px;
+            color: var(--deep-rose);
+            margin-bottom: 25px;
+        }
+
+        .message-box {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        button {
+            padding: 16px 30px;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        #primary-btn {
+            background: var(--accent-pink);
+            color: white;
+            box-shadow: 0 5px 15px rgba(212, 165, 178, 0.4);
+        }
+
+        #primary-btn:hover {
+            background: var(--deep-rose);
+            transform: scale(1.02);
+        }
+
+        #secondary-btn {
+            background: transparent;
+            color: var(--accent-pink);
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        #success-ui {
+            display: none;
+            animation: fadeIn 1.2s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .flower {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-circles">
+        <div style="width: 80px; height: 80px; left: 25%; animation-delay: 0s;"></div>
+        <div style="width: 120px; height: 120px; left: 70%; animation-delay: 2s;"></div>
+        <div style="width: 40px; height: 40px; left: 40%; animation-delay: 4s;"></div>
+    </div>
+
+    <div class="container">
+        <div id="request-ui">
+            <span class="flower">🌸</span>
+            <h1>Forgive me?</h1>
+            <div class="message-box">
+                <p>I know I've been difficult lately, and I truly regret it. You deserve the best version of me, and I'm sorry I fell short.</p>
+                <p>I hope you can see how much I care through this small gesture.</p>
+            </div>
+            
+            <div class="btn-group">
+                <button id="primary-btn" onclick="showSuccess()">I forgive you, let's talk</button>
+                <button id="secondary-btn" onmouseover="moveButton(this)">I'm still a little mad</button>
+            </div>
+        </div>
+
+        <div id="success-ui">
+            <span class="flower">✨</span>
+            <h2>You're the best.</h2>
+            <p>Thank you for being so patient with me. I promise to make it up to you today. ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        function showSuccess() {
+            document.getElementById('request-ui').style.display = 'none';
+            document.getElementById('success-ui').style.display = 'block';
+        }
+
+        function moveButton(btn) {
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 100);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 100);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+    </script>
+</body>
+</html>
